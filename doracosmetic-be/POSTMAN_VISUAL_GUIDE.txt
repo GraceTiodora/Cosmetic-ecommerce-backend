@@ -1,0 +1,147 @@
+===========================================
+   POSTMAN SETUP - STEP BY STEP
+===========================================
+
+STEP 1: METHOD & URL
+┌─────────────────────────────────────────┐
+│ POST ▼  http://127.0.0.1:8000/api/validate-discount │
+│                                         │
+│ [Send]                                  │
+└─────────────────────────────────────────┘
+
+
+STEP 2: HEADERS TAB
+┌─────────────────────────────────────────┐
+│ Params | Authorization | Headers | Body │
+│        |               |    ✓    |      │
+├─────────────────────────────────────────┤
+│ Key              │ Value               │
+├──────────────────┼─────────────────────┤
+│ Content-Type     │ application/json    │
+│ Accept           │ application/json    │
+└─────────────────────────────────────────┘
+
+
+STEP 3: BODY TAB
+┌─────────────────────────────────────────┐
+│ Params | Authorization | Headers | Body │
+│        |               |         |  ✓   │
+├─────────────────────────────────────────┤
+│ ○ none                                  │
+│ ○ form-data                            │
+│ ○ x-www-form-urlencoded               │
+│ ● raw                    JSON ▼        │
+├─────────────────────────────────────────┤
+│ {                                       │
+│   "code": "NEWYEAR2026",               │
+│   "subtotal": 258000                    │
+│ }                                       │
+└─────────────────────────────────────────┘
+
+
+STEP 4: KLIK TOMBOL [Send]
+
+
+===========================================
+   EXPECTED RESPONSE (STATUS 200)
+===========================================
+
+{
+  "success": true,
+  "message": "Kode diskon berhasil diterapkan",
+  "data": {
+    "code": "NEWYEAR2026",
+    "description": "Diskon Tahun Baru 2026 - 15%",
+    "type": "percentage",
+    "amount": "15.00",
+    "discount_amount": 38700,
+    "subtotal": 258000,
+    "total": 219300
+  }
+}
+
+
+===========================================
+   JIKA DAPAT HTML (BUKAN JSON)
+===========================================
+
+MASALAH:
+✗ Headers tidak di-set
+✗ Body tidak di-isi
+✗ Format bukan JSON
+
+SOLUSI:
+✓ Tambah Headers (lihat STEP 2)
+✓ Pilih "raw" di Body
+✓ Pilih "JSON" di dropdown
+✓ Isi dengan JSON yang valid
+
+
+===========================================
+   TEST KODE DISKON LAIN
+===========================================
+
+1. WELCOME10 (10% - Min Rp 100K)
+{
+  "code": "WELCOME10",
+  "subtotal": 150000
+}
+
+2. DORA50K (Rp 50K - Min Rp 300K)
+{
+  "code": "DORA50K",
+  "subtotal": 350000
+}
+
+3. BEAUTY20 (20% - Min Rp 500K)
+{
+  "code": "BEAUTY20",
+  "subtotal": 600000
+}
+
+4. Test Error - Invalid Code
+{
+  "code": "SALAHKODE",
+  "subtotal": 250000
+}
+→ Response: "Kode diskon tidak valid"
+
+5. Test Error - Min Purchase
+{
+  "code": "WELCOME10",
+  "subtotal": 50000
+}
+→ Response: "Minimum pembelian Rp 100.000"
+
+
+===========================================
+   TROUBLESHOOTING
+===========================================
+
+❌ Response HTML (bukan JSON)
+   → Cek Headers ada Content-Type: application/json
+   → Cek Body format = JSON (bukan Text)
+
+❌ Error 404 Not Found
+   → Cek URL: http://127.0.0.1:8000/api/validate-discount
+   → Cek Laravel server running
+
+❌ Connection refused
+   → Jalankan: php artisan serve
+
+❌ Validation error
+   → Cek JSON format benar (ada "code" dan "subtotal")
+   → Cek subtotal adalah number (bukan string)
+
+
+===========================================
+   BACKEND API SUDAH TESTED ✓
+===========================================
+
+Test dari terminal berhasil:
+Status: 200 OK
+Response: JSON valid dengan data diskon
+
+Jadi masalahnya BUKAN di backend, tapi di cara
+setup Postman-nya. Ikuti langkah di atas!
+

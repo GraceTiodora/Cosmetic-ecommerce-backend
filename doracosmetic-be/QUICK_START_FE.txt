@@ -1,0 +1,54 @@
+# ✅ ENDPOINT READY!
+
+## Endpoint Baru untuk Frontend
+
+```
+POST http://YOUR_IP:8000/api/validate-discount
+```
+
+## Request
+```json
+{
+  "code": "NEWYEAR2026",
+  "subtotal": 258000
+}
+```
+
+## Response (Success)
+```json
+{
+  "success": true,
+  "message": "Kode diskon berhasil diterapkan",
+  "data": {
+    "code": "NEWYEAR2026",
+    "discount_amount": 38700,
+    "total": 219300
+  }
+}
+```
+
+## Response (Error)
+```json
+{
+  "success": false,
+  "message": "Kode diskon tidak valid"
+}
+```
+
+## Kode Diskon Aktif
+- **NEWYEAR2026** - 15% diskon (min Rp 200K)
+- **WELCOME10** - 10% diskon (min Rp 100K)
+- **DORA50K** - Rp 50K off (min Rp 300K)
+- **BEAUTY20** - 20% diskon (min Rp 500K)
+- **FREESHIP** - Rp 25K off (min Rp 150K)
+- **FLASH30** - 30% diskon (min Rp 400K)
+
+## ⚠️ PENTING!
+Ganti `YOUR_IP` dengan IP komputer (cek dengan `ipconfig`).
+Jangan pakai `localhost` dari mobile device!
+
+Contoh: `http://192.168.1.100:8000/api/validate-discount`
+
+---
+
+Dokumentasi lengkap: Lihat file **FRONTEND_API_DOCS.md**
